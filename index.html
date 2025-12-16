@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-brand>Kawfe Premium</title>
+  <meta name="description" content="Kawfe Premium — Coupe à domicile. Réservation WhatsApp, prestations, zone d’intervention." />
+  <link rel="stylesheet" href="./assets/styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <span class="logo" aria-hidden="true"></span>
+        <span data-brand>Kawfe Premium</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#realisations">Réalisations</a>
+        <a href="#prestations">Prestations</a>
+        <a href="#zone">Zone</a>
+        <a href="#reservation">Calendrier</a>
+        <a href="#avis">Avis</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <button class="hamburger" id="hamburgerBtn" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="Menu mobile">
+    <h3 data-brand>Kawfe Premium</h3>
+    <a href="#realisations">Réalisations</a>
+    <a href="#prestations">Prestations</a>
+    <a href="#zone">Zone</a>
+    <a href="#reservation">Calendrier</a>
+    <a href="#avis">Avis</a>
+    <a href="#contact">Contact</a>
+    <button class="btn close" id="drawerClose" type="button">Fermer</button>
+  </aside>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="card hero-left">
+          <h1 data-brand>Kawfe Premium</h1>
+          <p class="subtitle" data-tagline>Coupe à domicile • Saint-Ouen-l’Aumône</p>
+
+          <div class="actions">
+            <a class="btn primary" data-wa href="#" target="_blank" rel="noopener">Réserver sur WhatsApp</a>
+            <a class="btn" href="#reservation">Choisir un créneau</a>
+          </div>
+
+          <div class="premium-banner reveal">
+            <span class="premium-dot"></span>
+            <span class="premium-text">Choisis ta prestation, sélectionne ton créneau, et confirme en un message sur WhatsApp.</span>
+          </div>
+
+          <div id="heroBadges" class="badges"></div>
+
+          <div class="hr"></div>
+          <div class="small">Service premium : tu choisis ta prestation, un créneau, puis tu confirmes sur WhatsApp.</div>
+        </div>
+
+        <div class="card carousel" id="realisations">
+          <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:10px;">
+            <div>
+              <div class="small" style="opacity:.9;">Portfolio</div>
+              <div id="carouselTitle" style="font-weight:900; font-size:20px; letter-spacing:-.2px;">Réalisations</div>
+            </div>
+            <div class="small">Swipe / Auto</div>
+          </div>
+
+          <div class="carousel-frame" id="carouselFrame" style="margin-top:12px;">
+            <div class="carousel-track" id="carouselTrack"></div>
+          </div>
+
+          <div class="carousel-ui">
+            <div class="dots" id="carouselDots"></div>
+            <div class="ctrls">
+              <button class="ctrl" id="prevBtn" aria-label="Précédent">‹</button>
+              <button class="ctrl" id="nextBtn" aria-label="Suivant">›</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="prestations" class="section">
+      <h2>Prestations</h2>
+      <div id="servicesGrid" class="grid-3 services-swipe"></div>
+      <div class="small" style="margin-top:10px;"><strong>Déplacement :</strong> gratuit jusqu’à 10 km, puis <strong>+10€ tous les 5 km</strong>.</div>
+    </section>
+
+    
+    <section id="zone" class="section">
+      <h2>Zone d’intervention</h2>
+      <details class="card accordion" open>
+        <summary class="accordion-summary">
+          <span>Voir la zone (10 / 15 / 20 / 25 km)</span>
+          <span class="accordion-hint">Gratuit ≤ 10 km • +10€ / 5 km</span>
+        </summary>
+        <div class="accordion-body map-wrap">
+          <div id="leafletMap" class="map"></div>
+          <div class="map-controls" id="radiusToggles"></div>
+          <div class="small" style="margin-top:10px;">Active/désactive les cercles : 10 / 15 / 20 / 25 km.</div>
+        </div>
+      </details>
+    </section>
+    
+
+    
+    <section id="reservation" class="section">
+      <h2>Réservation</h2>
+      <div class="card form stepper">
+        <div class="stepper-tabs" role="tablist" aria-label="Étapes de réservation">
+          <button class="step-tab" data-step="1" aria-selected="true">1. Prestation</button>
+          <button class="step-tab" data-step="2" aria-selected="false">2. Créneau</button>
+          <button class="step-tab" data-step="3" aria-selected="false">3. Adresse</button>
+        </div>
+
+        <div class="stepper-body">
+          <div class="step" data-step="1">
+            <div class="field">
+              <label>Choisir une prestation</label>
+              <select id="serviceSelect"></select>
+            </div>
+            <div class="actions">
+              <button class="btn primary" type="button" id="toStep2">Continuer</button>
+            </div>
+            <div class="small">Déplacement gratuit ≤ 10 km, puis +10€ tous les 5 km.</div>
+          </div>
+
+          <div class="step" data-step="2" hidden>
+            <div class="form-grid">
+              <div class="field">
+                <label>Date</label>
+                <input id="dateInput" type="date" />
+                <div class="helper">Créneaux sur les prochains jours (modifiable dans config).</div>
+              </div>
+              <div class="field">
+                <label>Créneaux disponibles</label>
+                <div id="timeChips" class="times"></div>
+                <input id="timeInput" type="hidden" />
+              </div>
+            </div>
+            <div class="actions">
+              <button class="btn" type="button" id="backTo1">Retour</button>
+              <button class="btn primary" type="button" id="toStep3">Continuer</button>
+            </div>
+          </div>
+
+          <div class="step" data-step="3" hidden>
+            <div class="form-grid">
+              <div class="field">
+                <label>Adresse</label>
+                <input id="addressInput" type="text" placeholder="Ex : 12 rue …, Ville" />
+              </div>
+              <div class="field">
+                <label>Distance approximative (km)</label>
+                <input id="distanceInput" type="number" inputmode="decimal" placeholder="Ex : 12" />
+                <div class="helper" id="feePreview"></div>
+              </div>
+              <div class="field" style="grid-column:1 / -1;">
+                <label>Infos (optionnel)</label>
+                <textarea id="notesInput" placeholder="Ex : étage, digicode, style souhaité…"></textarea>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button class="btn" type="button" id="backTo2">Retour</button>
+              <button class="btn primary" id="reserveBtn" type="button">Confirmer sur WhatsApp</button>
+            </div>
+
+            <div class="small">Paiement Stripe plus tard. Pour l’instant : confirmation WhatsApp.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+
+    <section id="avis" class="section">
+      <h2>Avis clients</h2>
+      <div id="reviewsGrid" class="grid-3"></div>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <div class="card" style="padding:18px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+          <div>
+            <div style="font-weight:900;">Réservation rapide</div>
+            <div class="small">WhatsApp : <span style="color:rgba(245,245,247,.88);">06 62 07 29 50</span></div>
+          </div>
+          <div class="actions" style="margin:0;">
+            <a class="btn primary" data-wa href="#" target="_blank" rel="noopener">Réserver sur WhatsApp</a>
+            <a class="btn" href="#top">Haut de page</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="small">© <span id="year"></span> <span data-brand>Kawfe Premium</span></div>
+      <div class="small" style="margin-top:8px;">Site statique GitHub + Vercel.</div>
+    </footer>
+  </main>
+
+
+  <div class="mobile-cta" id="mobileCta">
+    <a class="mobile-cta-btn" data-wa href="#" target="_blank" rel="noopener">
+      Réserver sur WhatsApp
+    </a>
+    <a class="mobile-cta-secondary" href="#reservation">Créneaux</a>
+  </div>
+
+
+  <script src="./config.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>
